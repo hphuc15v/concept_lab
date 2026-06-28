@@ -1,0 +1,142 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>OSI Model - Dynamic Packet Visualization</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>📡 OSI Model · Packet Journey</h1>
+    <div class="sub">Encapsulation ⬇️ (gói tin to dần) &amp; De-encapsulation ⬆️ (gói tin nhỏ dần) — Quan sát thanh gói tin bên dưới thay đổi</div>
+
+    <div class="osi-stage">
+        <div class="layers-panel" id="layersPanel">
+
+            <!-- Ball overlay -->
+            <div id="animBall"></div>
+
+            <!-- ── SENDER ── -->
+            <div class="stack" id="senderStack">
+                <h3>🖥️ SENDER (Encapsulation ⬇️)</h3>
+                <div data-layer="7" data-side="sender" class="layer-node" style="border-left-color:#60a5fa;">
+                    <span class="layer-name">L7 · Application</span>
+                    <span class="layer-pdu">📄 Data</span>
+                </div>
+                <div data-layer="6" data-side="sender" class="layer-node" style="border-left-color:#c084fc;">
+                    <span class="layer-name">L6 · Presentation</span>
+                    <span class="layer-pdu">🔐 Encrypt</span>
+                </div>
+                <div data-layer="5" data-side="sender" class="layer-node" style="border-left-color:#c084fc;">
+                    <span class="layer-name">L5 · Session</span>
+                    <span class="layer-pdu">🎛️ Session ID</span>
+                </div>
+                <div data-layer="4" data-side="sender" class="layer-node" style="border-left-color:#f97316;">
+                    <span class="layer-name">L4 · Transport</span>
+                    <span class="layer-pdu">🔌 TCP Segment</span>
+                </div>
+                <div data-layer="3" data-side="sender" class="layer-node" style="border-left-color:#34d399;">
+                    <span class="layer-name">L3 · Network</span>
+                    <span class="layer-pdu">🌐 IP Packet</span>
+                </div>
+                <div data-layer="2" data-side="sender" class="layer-node" style="border-left-color:#facc15;">
+                    <span class="layer-name">L2 · Data Link</span>
+                    <span class="layer-pdu">🔗 Ethernet Frame</span>
+                </div>
+                <div data-layer="1" data-side="sender" class="layer-node" style="border-left-color:#94a3b8;">
+                    <span class="layer-name">L1 · Physical</span>
+                    <span class="layer-pdu">⚡ Bits → Medium</span>
+                </div>
+            </div>
+
+            <!-- Medium divider -->
+            <div class="medium-bar">
+                <div class="medium-label">📶 PHYSICAL MEDIUM (Cable / Air)</div>
+            </div>
+
+            <!-- ── RECEIVER — L7 on top, L1 on bottom ── -->
+            <div class="stack" id="receiverStack">
+                <h3>📡 RECEIVER (De-encapsulation ⬆️)</h3>
+                <div data-layer="7" data-side="receiver" class="layer-node" style="border-left-color:#60a5fa;">
+                    <span class="layer-name">L7 · Application</span>
+                    <span class="layer-pdu">📄 Original Data</span>
+                </div>
+                <div data-layer="6" data-side="receiver" class="layer-node" style="border-left-color:#c084fc;">
+                    <span class="layer-name">L6 · Presentation</span>
+                    <span class="layer-pdu">🔓 Decrypt/Decode</span>
+                </div>
+                <div data-layer="5" data-side="receiver" class="layer-node" style="border-left-color:#c084fc;">
+                    <span class="layer-name">L5 · Session</span>
+                    <span class="layer-pdu">🔁 Session mgmt</span>
+                </div>
+                <div data-layer="4" data-side="receiver" class="layer-node" style="border-left-color:#f97316;">
+                    <span class="layer-name">L4 · Transport</span>
+                    <span class="layer-pdu">🔌 Segment → Port</span>
+                </div>
+                <div data-layer="3" data-side="receiver" class="layer-node" style="border-left-color:#34d399;">
+                    <span class="layer-name">L3 · Network</span>
+                    <span class="layer-pdu">🌐 Packet → IP</span>
+                </div>
+                <div data-layer="2" data-side="receiver" class="layer-node" style="border-left-color:#facc15;">
+                    <span class="layer-name">L2 · Data Link</span>
+                    <span class="layer-pdu">🔗 Frame → MAC check</span>
+                </div>
+                <div data-layer="1" data-side="receiver" class="layer-node" style="border-left-color:#94a3b8;">
+                    <span class="layer-name">L1 · Physical</span>
+                    <span class="layer-pdu">📶 Bits received</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Packet visualizer -->
+        <div class="packet-visualizer">
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:0.5rem;">
+                <span style="font-weight:bold; color:#facc15;">📦 GÓI TIN ĐỘNG</span>
+                <span id="layerHint" style="font-size:0.7rem; background:#111827; padding:2px 8px; border-radius:20px;">👉 Chờ bắt đầu...</span>
+            </div>
+            <div class="packet-bar-container">
+                <div id="packetShape" class="packet-bar"></div>
+            </div>
+            <div class="packet-status">
+                <span id="packetSizeDesc">📏 Kích thước gói tin: --</span>
+                <span id="packetAction">⚡ Chờ bắt đầu</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="btnPlay">▶️ Chạy tự động (loop)</button>
+            <button id="btnPause">⏸️ Dừng</button>
+            <button id="btnReset">🔄 Reset</button>
+        </div>
+    </div>
+
+    <!-- Spec table -->
+    <div style="background:#111827; border-radius:1.5rem; padding:1.5rem; margin:1.5rem 0;">
+        <h3 style="color:#f97316; margin-bottom:0.5rem;">📋 Thông số kỹ thuật</h3>
+        <table class="spec-table">
+            <thead><tr><th>Tầng</th><th>Giao thức</th><th>Port / Định danh</th><th>Header thêm vào</th></tr></thead>
+            <tbody>
+                <tr><td>L7</td><td>HTTP, SMTP</td><td>80, 25</td><td>Dữ liệu gốc</td></tr>
+                <tr><td>L6-5</td><td>TLS, NetBIOS</td><td>Session ID</td><td>Header mã hóa + session</td></tr>
+                <tr><td>L4</td><td>TCP/UDP</td><td>Src/Dst Port</td><td><span style="color:#f97316;">TCP Header (Port, Seq)</span></td></tr>
+                <tr><td>L3</td><td>IPv4/IPv6</td><td>IP address</td><td><span style="color:#34d399;">IP Header (Src/Dst IP)</span></td></tr>
+                <tr><td>L2</td><td>Ethernet</td><td>MAC address</td><td><span style="color:#facc15;">MAC Header + FCS</span></td></tr>
+                <tr><td>L1</td><td>RS-232, 802.3</td><td>Bit timing</td><td>Bits (Preamble)</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="legend">
+        <div><span style="background:#f97316;display:inline-block;width:12px;height:12px;border-radius:3px;"></span> L4 TCP Header</div>
+        <div><span style="background:#34d399;display:inline-block;width:12px;height:12px;border-radius:3px;"></span> L3 IP Header</div>
+        <div><span style="background:#facc15;display:inline-block;width:12px;height:12px;border-radius:3px;"></span> L2 MAC Header</div>
+        <div><span style="background:#60a5fa;display:inline-block;width:12px;height:12px;border-radius:3px;"></span> Payload (Data)</div>
+        <div><span style="background:#c084fc;display:inline-block;width:12px;height:12px;border-radius:3px;"></span> L5/L6 Metadata</div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

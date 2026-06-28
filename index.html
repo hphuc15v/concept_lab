@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept Lab - Networking Concepts</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0e1a;
+            font-family: 'JetBrains Mono', monospace;
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #60a5fa, #c084fc, #f97316);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #94a3b8;
+            border-left: 3px solid #f97316;
+            padding-left: 1rem;
+            max-width: 500px;
+            margin: 0 auto 2rem auto;
+            font-size: 0.85rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #1e293b;
+        }
+
+        .category-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        .category-badge {
+            background: #1e293b;
+            padding: 0.2rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .lab-card {
+            background: #0f1322;
+            border: 1px solid #1e293b;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lab-card:hover {
+            border-color: #f97316;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -15px rgba(0,0,0,0.6);
+        }
+
+        .lab-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .lab-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .lab-desc {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .lab-tech {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-badge {
+            background: #1e293b;
+            padding: 0.2rem 0.6rem;
+            border-radius: 1rem;
+            font-size: 0.65rem;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .category-title {
+                font-size: 1.4rem;
+            }
+            .lab-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Concept Lab</h1>
+        <div class="tagline">Interactive visualizations for networking concepts</div>
+        
+        <div class="category-section">
+            <div class="category-header">
+                <div class="category-title">🌐 Networking</div>
+                <div class="category-badge">2 labs</div>
+            </div>
+            <div class="lab-grid">
+                <a href="networking/osi-model/index.html" class="lab-card">
+                    <div class="lab-icon">📡</div>
+                    <div class="lab-title">OSI Model</div>
+                    <div class="lab-desc">Dynamic packet encapsulation & de-encapsulation visualization. Watch data travel through all 7 layers.</div>
+                    <div class="lab-tech">
+                        <span class="tech-badge">L7 → L1</span>
+                        <span class="tech-badge">Encapsulation</span>
+                        <span class="tech-badge">TCP/IP</span>
+                    </div>
+                </a>
+
+                <a href="networking/dns-recursion/index.html" class="lab-card">
+                    <div class="lab-icon">🔍</div>
+                    <div class="lab-title">DNS Recursion</div>
+                    <div class="lab-desc">Visualize how DNS resolvers traverse the hierarchy from root to authoritative nameservers.</div>
+                    <div class="lab-tech">
+                        <span class="tech-badge">DNS</span>
+                        <span class="tech-badge">Recursion</span>
+                        <span class="tech-badge">Resolution</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
